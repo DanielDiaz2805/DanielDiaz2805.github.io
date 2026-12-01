@@ -21,7 +21,7 @@ export type Proyecto = {
   imagen?: string; // ruta en /public, ej. "/proyectos/pmic.webp" (1600×1000 recomendado)
   repo?: string;
   demo?: string;
-  destacado?: boolean; // el primero destacado se muestra a ancho completo
+  destacado?: boolean; // los destacados se muestran a ancho completo
 };
 
 export type Hito = {
@@ -95,7 +95,7 @@ export const stack = {
     { nombre: "Bases de datos", items: ["MongoDB", "Firebase", "SQLite"] },
     {
       nombre: "Herramientas y prácticas",
-      items: ["Git y GitHub", "Vercel", "Cloudinary", "Excel", "Arquitectura MVC", "Microservicios", "Scrum y Kanban", "Depuración y documentación"],
+      items: ["Git y GitHub", "Docker", "n8n", "Vercel", "Cloudinary", "Excel", "Arquitectura MVC", "Microservicios", "Scrum y Kanban", "Depuración y documentación"],
     },
   ],
 };
@@ -126,6 +126,27 @@ export const proyectos: { provisional: boolean; items: Proyecto[] } = {
       imagen: "/hotel-reservas.png",
       repo: "https://github.com/DanielDiaz2805/hotel-reservas",
       demo: "https://hotel-reservas-dun.vercel.app",
+    },
+    {
+      destacado: true,
+      titulo: "Automatización de prácticas profesionales y afiliación a la ARL",
+      resumen:
+        "Proyecto académico en equipo, listo para piloto. Tres flujos de n8n que automatizan la afiliación a la ARL y las cartas de presentación de los practicantes de Ingeniería de Sistemas de CECAR.",
+      problema:
+        "Los estudiantes escribían sus datos en un documento compartido sin control de acceso, y la coordinadora los volvía a digitar en una plantilla de 37 columnas codificadas para la ARL y redactaba cada carta por separado: unos 33 minutos por estudiante.",
+      solucion:
+        "El estudiante se identifica con su cédula y un código de un solo uso enviado a su correo institucional, y sus datos se validan antes de guardarse. Con un clic se genera el archivo oficial de la ARL y las cartas en PDF, y todo envío queda como borrador para revisión humana. Se descartó la IA a propósito: la carta es un formato fijo y no había por qué enviar datos personales a un tercero.",
+      funcionalidades: [
+        "Verificación de identidad con código de 6 dígitos que vence en 10 minutos y se invalida al usarse",
+        "Formulario por pasos con validación de EPS, municipio, edad y documento antes de guardar",
+        "Generación del lote de afiliación en el formato oficial de 37 columnas a partir de una plantilla",
+        "Cartas de presentación F-PS-149 en PDF con los datos del convenio y el tutor",
+        "Bitácora de cada acción y estado por estudiante en Google Sheets",
+        "Despliegue con Docker Compose y Caddy, con manual técnico de instalación y operación",
+        "Modelado AS-IS/TO-BE en BPMN, 13 casos de prueba aprobados y ROI proyectado de 101 % desde el segundo año",
+      ],
+      tecnologias: ["n8n", "Google Sheets", "Gmail", "Google Drive", "Google Docs", "JavaScript", "Docker", "Caddy", "BPMN"],
+      imagen: "/automatizacion-practicas.png",
     },
     {
       titulo: "PMIC: procesamiento masivo de imágenes",

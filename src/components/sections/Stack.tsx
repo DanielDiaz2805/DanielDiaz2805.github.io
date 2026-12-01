@@ -2,7 +2,7 @@ import { stack } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Boxes, Bug, FileSpreadsheet, Layers, Network, SquareKanban, type LucideIcon } from "lucide-react";
 import {
-  siBootstrap, siCloudinary, siCss, siFastapi, siFirebase, siFlask, siFlutter, siGithub, siHtml5,
+  siBootstrap, siCloudinary, siDocker, siN8n, siCss, siFastapi, siFirebase, siFlask, siFlutter, siGithub, siHtml5,
   siJavascript, siJsonwebtokens, siMongodb, siNextdotjs, siNodedotjs, siPython, siReact, siSqlite,
   siTailwindcss, siTypescript, siVercel, type SimpleIcon,
 } from "simple-icons";
@@ -17,7 +17,7 @@ const marcas: Record<string, SimpleIcon> = {
   React: siReact, "Next.js": siNextdotjs, Bootstrap: siBootstrap, "Tailwind CSS": siTailwindcss,
   "Node.js": siNodedotjs, Flask: siFlask, FastAPI: siFastapi, "Autenticación JWT": siJsonwebtokens,
   Flutter: siFlutter, MongoDB: siMongodb, Firebase: siFirebase, SQLite: siSqlite,
-  "Git y GitHub": siGithub, Vercel: siVercel, Cloudinary: siCloudinary,
+  "Git y GitHub": siGithub, Docker: siDocker, n8n: siN8n, Vercel: siVercel, Cloudinary: siCloudinary,
 };
 const conceptos: Record<string, LucideIcon> = {
   "APIs RESTful": Network, Excel: FileSpreadsheet, "Arquitectura MVC": Layers,

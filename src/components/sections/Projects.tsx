@@ -3,8 +3,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 
 export function Projects() {
-  const principal = proyectos.items.find((p) => p.destacado);
-  const resto = proyectos.items.filter((p) => p !== principal);
+  // Los proyectos destacados van a ancho completo; el resto, en cuadrícula
+  const destacados = proyectos.items.filter((p) => p.destacado);
+  const resto = proyectos.items.filter((p) => !p.destacado);
 
   return (
     <section id="proyectos" aria-labelledby="t-proyectos" className="seccion relative z-10 border-t border-trazo/50">
@@ -16,7 +17,7 @@ export function Projects() {
           provisional={proyectos.provisional}
         />
         <div className="grid gap-6">
-          {principal && <ProjectCard p={principal} destacado />}
+          {destacados.map((p) => <ProjectCard key={p.titulo} p={p} destacado />)}
           {resto.length > 0 && (
             <div className="grid gap-6 lg:grid-cols-3">
               {resto.map((p, i) => <ProjectCard key={p.titulo + p.resumen} p={p} retraso={i * 90} />)}
