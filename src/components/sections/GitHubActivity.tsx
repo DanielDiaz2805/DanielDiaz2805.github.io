@@ -27,7 +27,7 @@ export function GitHubActivity() {
   return (
     <section id="github" aria-labelledby="t-github" className="seccion relative z-10 border-t border-trazo/50">
       <div className="contenedor">
-        <SectionHeading
+        <SectionHeading indice="06" etiqueta="Código abierto"
           id="t-github"
           titulo="Código en GitHub"
           intro="Repositorios públicos y actividad reciente, cargados en vivo desde GitHub."

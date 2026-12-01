@@ -9,11 +9,13 @@ import { GitHubActivity } from "@/components/sections/GitHubActivity";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/Footer";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import { Reveal } from "@/components/ui/Reveal";
 
 export default function Inicio() {
   return (
     <>
       <CursorGlow />
+      <Reveal />
       <Navbar />
       <main id="contenido">
         <Hero />

@@ -3,6 +3,10 @@ type Props = {
   titulo: string;
   intro?: string;
   provisional?: boolean;
+  /** Número de sección ("01", "02"…): da ritmo editorial a la página */
+  indice?: string;
+  /** Etiqueta corta que acompaña al número */
+  etiqueta?: string;
 };
 
 /**
@@ -11,12 +15,12 @@ type Props = {
  */
 export function SectionHeading({ id, titulo, intro, provisional }: Props) {
   return (
-    <header className="mb-12 max-w-2xl sm:mb-16">
+    <header data-reveal className="mb-10 max-w-2xl sm:mb-14">
       <div className="flex flex-wrap items-center gap-3">
         <h2 id={id} className="titulo-seccion">{titulo}</h2>
         {provisional && <ProvisionalTag />}
       </div>
-      {intro && <p className="mt-5 max-w-lectura text-lg text-niebla">{intro}</p>}
+      {intro && <p className="mt-4 max-w-lectura text-lg text-niebla">{intro}</p>}
     </header>
   );
 }

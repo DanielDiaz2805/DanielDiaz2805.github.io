@@ -12,7 +12,7 @@ export function Timeline() {
   return (
     <section id="trayectoria" aria-labelledby="t-trayectoria" className="seccion relative z-10 border-t border-trazo/50">
       <div className="contenedor">
-        <SectionHeading
+        <SectionHeading indice="04" etiqueta="Trayectoria"
           id="t-trayectoria"
           titulo="Experiencia y formación"
           intro="Prácticas profesionales, formación académica y cursos complementarios."
@@ -24,7 +24,7 @@ export function Timeline() {
           {trayectoria.items.map((h, i) => {
             const t = tipos[h.tipo];
             return (
-              <li key={i} className="relative pb-12 pl-10 last:pb-0">
+              <li key={i} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }} className="relative pb-10 pl-10 last:pb-0">
                 <span aria-hidden className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 bg-abismo ${t.color.split(" ")[1]}`} />
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                   <span className={`text-sm font-semibold ${t.color.split(" ")[0]}`}>{t.texto}</span>

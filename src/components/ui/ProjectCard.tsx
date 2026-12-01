@@ -4,7 +4,7 @@ import { withBase } from "@/lib/site";
 import { ProjectPreview } from "@/components/ui/ProjectPreview";
 import { IconExternal, IconGitHub } from "@/components/ui/Icons";
 
-export function ProjectCard({ p, destacado = false }: { p: Proyecto; destacado?: boolean }) {
+export function ProjectCard({ p, destacado = false, retraso = 0 }: { p: Proyecto; destacado?: boolean; retraso?: number }) {
   // Luz que sigue al puntero dentro de la tarjeta (variables CSS, sin re-render)
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -14,8 +14,10 @@ export function ProjectCard({ p, destacado = false }: { p: Proyecto; destacado?:
 
   return (
     <article
+      data-reveal
+      style={{ ["--d" as string]: `${retraso}ms` }}
       onPointerMove={onMove}
-      className={`group relative overflow-hidden rounded-3xl border border-trazo bg-pizarra/40 transition-colors duration-300 hover:border-cian/40 ${
+      className={`group relative overflow-clip rounded-3xl border border-trazo bg-pizarra/40 tarjeta transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-cian/40 hover:shadow-[0_30px_80px_-40px_rgba(59,227,245,0.35)] ${
         destacado ? "lg:grid lg:grid-cols-[1.15fr_1fr]" : "flex flex-col"
       }`}
     >
@@ -26,8 +28,8 @@ export function ProjectCard({ p, destacado = false }: { p: Proyecto; destacado?:
       />
 
       {/* En el destacado, la vista previa se presenta como una pantalla dentro del panel */}
-      <div className={`relative border-trazo ${destacado ? "flex items-center border-b p-5 sm:p-8 lg:border-b-0 lg:border-r" : "border-b"}`}>
-        <div className={`aspect-[16/10] w-full overflow-hidden ${destacado ? "rounded-xl border border-trazo shadow-[0_30px_80px_-30px_rgba(59,227,245,0.25)]" : ""}`}>
+      <div className={`relative border-trazo ${destacado ? "border-b p-5 sm:p-8 lg:border-b-0 lg:border-r" : "border-b"}`}>
+        <div className={`aspect-[16/10] w-full overflow-hidden ${destacado ? "lg:sticky lg:top-28 rounded-xl border border-trazo shadow-[0_30px_80px_-30px_rgba(59,227,245,0.25)]" : ""}`}>
           <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
             {p.imagen ? (
               // eslint-disable-next-line @next/next/no-img-element

@@ -27,10 +27,15 @@ export function ProjectPreview({ semilla }: { semilla: string }) {
       {[22, 42, 62].map((x) => <circle key={x} cx={x} cy="18" r="5" fill="#1C2647" />)}
       <rect x="230" y="11" width="140" height="14" rx="7" fill="#1C2647" />
       {enlaces.map(([a, b], i) => (
-        <line key={i} x1={nodos[a].x} y1={nodos[a].y} x2={nodos[b].x} y2={nodos[b].y} stroke={`url(#g-${semilla.length})`} strokeOpacity="0.45" strokeWidth="1.5" />
+        <line key={i} pathLength={1} className="diagrama-enlace" style={{ ["--i" as string]: i }} x1={nodos[a].x} y1={nodos[a].y} x2={nodos[b].x} y2={nodos[b].y} stroke={`url(#g-${semilla.length})`} strokeOpacity="0.45" strokeWidth="1.5" />
+      ))}
+      {enlaces.slice(0, 3).map(([a, b], i) => (
+        <circle key={`p${i}`} r="3" fill="#E9EEFB" className="diagrama-paquete">
+          <animateMotion dur={`${2.4 + i * 0.7}s`} begin={`${1.2 + i * 0.5}s`} repeatCount="indefinite" path={`M${nodos[b].x},${nodos[b].y} L${nodos[a].x},${nodos[a].y}`} />
+        </circle>
       ))}
       {nodos.map((n, i) => (
-        <g key={i}>
+        <g key={i} className="diagrama-nodo" style={{ ["--i" as string]: i }}>
           <rect x={n.x - 26} y={n.y - 11} width="52" height="22" rx="6" fill="#060914" stroke={i === 0 ? "#3BE3F5" : "#1C2647"} />
           <rect x={n.x - 16} y={n.y - 2} width={14 + (i % 3) * 6} height="4" rx="2" fill={i === 0 ? "#3BE3F5" : "#2A3763"} />
         </g>

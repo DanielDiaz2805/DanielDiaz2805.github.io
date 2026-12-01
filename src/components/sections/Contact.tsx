@@ -82,7 +82,7 @@ export function Contact() {
     <section id="contacto" aria-labelledby="t-contacto" className="seccion relative z-10 border-t border-trazo/50">
       <div className="contenedor grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <SectionHeading
+          <SectionHeading indice="07" etiqueta="Contacto"
             id="t-contacto"
             titulo="Hablemos"
             intro="¿Tienes una vacante, un proyecto o una idea que necesita ingeniería? Escríbeme y te responderé lo antes posible."

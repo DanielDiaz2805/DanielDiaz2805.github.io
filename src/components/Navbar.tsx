@@ -27,7 +27,7 @@ export function Navbar() {
       (entradas) => entradas.forEach((e) => e.isIntersecting && setActivo(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    enlaces.forEach(({ id }) => {
+    ["inicio", ...enlaces.map((e) => e.id)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
