@@ -1,17 +1,46 @@
 import { stack } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Boxes, Bug, FileSpreadsheet, Layers, Network, SquareKanban, type LucideIcon } from "lucide-react";
+import {
+  siBootstrap, siCloudinary, siCss, siFastapi, siFirebase, siFlask, siFlutter, siGithub, siHtml5,
+  siJavascript, siJsonwebtokens, siMongodb, siNextdotjs, siNodedotjs, siPython, siReact, siSqlite,
+  siTailwindcss, siTypescript, siVercel, type SimpleIcon,
+} from "simple-icons";
 
-/** Monograma corto para cada tecnología: identidad propia, sin logos de terceros */
-const sigla = (item: string) => {
-  const propias: Record<string, string> = {
-    TypeScript: "TS", "JavaScript (ES6+)": "JS", Python: "Py", HTML5: "H5", CSS3: "C3",
-    React: "Re", "Next.js": "Nx", Bootstrap: "Bs", "Tailwind CSS": "Tw",
-    "Node.js": "No", Flask: "Fl", FastAPI: "Fa", "APIs RESTful": "{}", "Autenticación JWT": "JWT",
-    Flutter: "Ft", MongoDB: "Mg", Firebase: "Fb", SQLite: "SQ",
-    "Git y GitHub": "Gt", Vercel: "▲", Cloudinary: "Cl", Excel: "Xl",
-    "Arquitectura MVC": "MVC", Microservicios: "µS", "Scrum y Kanban": "Ag", "Depuración y documentación": "Dx",
-  };
-  return propias[item] ?? item.slice(0, 2);
+/**
+ * Ícono de cada tecnología: logos de marca en un solo color (Simple Icons, CC0)
+ * y, para los conceptos sin logo, íconos de línea (Lucide). Se tiñen con
+ * currentColor: gris en reposo y cian al pasar el puntero, para no romper la paleta.
+ */
+const marcas: Record<string, SimpleIcon> = {
+  TypeScript: siTypescript, "JavaScript (ES6+)": siJavascript, Python: siPython, HTML5: siHtml5, CSS3: siCss,
+  React: siReact, "Next.js": siNextdotjs, Bootstrap: siBootstrap, "Tailwind CSS": siTailwindcss,
+  "Node.js": siNodedotjs, Flask: siFlask, FastAPI: siFastapi, "Autenticación JWT": siJsonwebtokens,
+  Flutter: siFlutter, MongoDB: siMongodb, Firebase: siFirebase, SQLite: siSqlite,
+  "Git y GitHub": siGithub, Vercel: siVercel, Cloudinary: siCloudinary,
+};
+const conceptos: Record<string, LucideIcon> = {
+  "APIs RESTful": Network, Excel: FileSpreadsheet, "Arquitectura MVC": Layers,
+  Microservicios: Boxes, "Scrum y Kanban": SquareKanban, "Depuración y documentación": Bug,
+};
+
+function IconoTec({ item }: { item: string }) {
+  const marca = marcas[item];
+  if (marca) {
+    return (
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
+        <path d={marca.path} />
+      </svg>
+    );
+  }
+  const Concepto = conceptos[item] ?? Layers;
+  return <Concepto size={17} strokeWidth={1.75} aria-hidden />;
+}
+
+/** Ancho de cada tarjeta en la cuadrícula: las filas cierran sin huecos */
+const anchos: Record<string, string> = {
+  "Bases de datos": "lg:col-span-2",
+  "Herramientas y prácticas": "sm:col-span-2 lg:col-span-3",
 };
 
 const acentos = ["from-cian/25", "from-violeta/25", "from-sky-400/25", "from-cian/25", "from-violeta/25", "from-sky-400/25"];
@@ -32,7 +61,7 @@ export function Stack() {
               key={c.nombre}
               data-reveal
               style={{ ["--d" as string]: `${ci * 70}ms` }}
-              className="tarjeta group relative overflow-hidden rounded-2xl border border-trazo bg-pizarra/40 p-6"
+              className={`tarjeta group relative overflow-hidden rounded-2xl border border-trazo bg-pizarra/40 p-6 ${anchos[c.nombre] ?? ""}`}
             >
               <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br ${acentos[ci % acentos.length]} to-transparent opacity-60 blur-2xl transition-opacity duration-500 group-hover:opacity-100`} />
               <div className="relative flex items-center justify-between">
@@ -43,10 +72,10 @@ export function Stack() {
                 {c.items.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-2 rounded-lg border border-trazo bg-abismo/70 py-1.5 pl-1.5 pr-3 text-sm text-hielo/90 transition-colors hover:border-cian/50 hover:text-white"
+                    className="group/chip flex items-center gap-2.5 rounded-lg border border-trazo bg-abismo/70 py-1.5 pl-2 pr-3 text-sm text-hielo/90 transition-colors hover:border-cian/50 hover:text-white"
                   >
-                    <span aria-hidden className="grid h-6 min-w-6 place-items-center rounded-md bg-gradient-to-br from-trazo to-pizarra px-1 font-mono text-[0.65rem] font-semibold text-cian">
-                      {sigla(item)}
+                    <span className="grid h-6 w-6 shrink-0 place-items-center text-niebla transition-[color,transform] duration-300 group-hover/chip:scale-110 group-hover/chip:text-cian">
+                      <IconoTec item={item} />
                     </span>
                     {item}
                   </li>
