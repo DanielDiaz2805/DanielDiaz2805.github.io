@@ -59,7 +59,7 @@ export const perfil = {
 
   redes: {
     github: "https://github.com/DanielDiaz2805",
-    linkedin: "https://www.linkedin.com/in/daniel-diaz-225855294",
+    linkedin: "https://www.linkedin.com/in/danieldiazmontiel",
     otras: [] as Enlace[],
   },
 
