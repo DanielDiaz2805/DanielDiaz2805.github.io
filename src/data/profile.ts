@@ -212,7 +212,7 @@ export const trayectoria: { provisional: boolean; items: Hito[] } = {
       tipo: "formacion",
       titulo: "Ingeniería de Sistemas",
       entidad: "Corporación Universitaria del Caribe (CECAR), Sincelejo, Sucre",
-      periodo: "2021 — 2026",
+      periodo: "2021 — 2027",
       descripcion:
         "Formación en desarrollo de software front-end y back-end, aplicaciones web y móviles, arquitectura MVC, integración de sistemas y metodologías ágiles.",
     },
