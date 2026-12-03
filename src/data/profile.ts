@@ -65,7 +65,7 @@ export const perfil = {
 
   githubUsuario: "DanielDiaz2805",
   // Repositorios que aparecen primero en la sección GitHub, en este orden.
-  githubFijados: ["hotel-reservas", "PMIC", "middleware-hospitalario", "practica_integraci-n"],
+  githubFijados: ["hotel-reservas", "vendo_facil", "PMIC", "middleware-hospitalario", "practica_integraci-n"],
   // Repositorios que nunca se muestran en el portafolio.
   githubOcultar: ["vida", "gesti-n", "parcial-asesor-academico"],
 };
@@ -88,7 +88,7 @@ export const sobreMi = {
 export const stack = {
   provisional: false,
   categorias: [
-    { nombre: "Lenguajes", items: ["TypeScript", "JavaScript (ES6+)", "Python", "HTML5", "CSS3"] },
+    { nombre: "Lenguajes", items: ["TypeScript", "JavaScript (ES6+)", "Python", "Dart", "HTML5", "CSS3"] },
     { nombre: "Frontend", items: ["React", "Next.js", "Bootstrap", "Tailwind CSS"] },
     { nombre: "Backend y APIs", items: ["Node.js", "Flask", "FastAPI", "APIs RESTful", "Autenticación JWT"] },
     { nombre: "Móvil", items: ["Flutter"] },
@@ -126,6 +126,29 @@ export const proyectos: { provisional: boolean; items: Proyecto[] } = {
       imagen: "/hotel-reservas.png",
       repo: "https://github.com/DanielDiaz2805/hotel-reservas",
       demo: "https://hotel-reservas-dun.vercel.app",
+    },
+    {
+      destacado: true,
+      titulo: "Vendo Fácil: app móvil para vendedoras por catálogo",
+      resumen:
+        "Proyecto propio, en piloto con una vendedora real. App en Flutter que reemplaza el cuaderno de quien vende Natura, Yanbal, Ésika u otras marcas: clientas, pedidos por campaña, cobros por WhatsApp y ganancias, sin internet.",
+      problema:
+        "Las vendedoras por catálogo fían y venden a cuotas, juntan pedidos que llegan por chat y en persona, y antes de cada cierre tienen que sumarlo todo a mano. Se les olvida quién pagó qué y no saben cuánto ganan de verdad.",
+      solucion:
+        "Una app que se entiende como su cuaderno pero hace las cuentas sola: el saldo de cada clienta es lo pedido menos lo abonado, la lista para la marca sale sumada por producto y el estado de cuenta se envía por WhatsApp con un enlace wa.me, sin pagar la API de WhatsApp Business. Funciona sin señal porque todo vive en el teléfono.",
+      funcionalidades: [
+        "Pedidos por campaña con autocompletado de productos, últimos precios, ganancia y margen en vivo, y aviso si se vende a pérdida",
+        "Lista de lo que hay que pedirle a la marca, consolidada por producto y lista para copiar, con estados abierta, pedida y entregada",
+        "Estado de cuenta por WhatsApp en un toque y registro de abonos con atajos de pago total o parcial",
+        "Recordatorios de recompra: si un producto se acaba en 30 a 90 días, la app avisa cuándo ofrecerlo y redacta el mensaje",
+        "Inicio con lo que hay por cobrar, ventas y ganancia del mes, y cierres próximos con semáforo de urgencia",
+        "Estado sin paquetes externos (ChangeNotifier e InheritedNotifier), montos en enteros y pruebas de los cálculos",
+        "Demo web publicada en GitHub Pages con GitHub Actions en cada push",
+      ],
+      tecnologias: ["Flutter", "Dart", "Material 3", "shared_preferences", "url_launcher", "GitHub Actions", "GitHub Pages"],
+      imagen: "/vendo-facil.png",
+      repo: "https://github.com/DanielDiaz2805/vendo_facil",
+      demo: "https://danieldiaz2805.github.io/vendo_facil/",
     },
     {
       destacado: true,
