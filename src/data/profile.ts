@@ -65,7 +65,7 @@ export const perfil = {
 
   githubUsuario: "DanielDiaz2805",
   // Repositorios que aparecen primero en la sección GitHub, en este orden.
-  githubFijados: ["hotel-reservas", "vendo_facil", "PMIC", "middleware-hospitalario", "practica_integraci-n"],
+  githubFijados: ["hotel-reservas", "vendo_facil", "PMIC", "middleware-hospitalario", "orquestador-microservicios-hospital"],
   // Repositorios que nunca se muestran en el portafolio.
   githubOcultar: ["vida", "gesti-n", "parcial-asesor-academico"],
 };
@@ -215,7 +215,7 @@ export const proyectos: { provisional: boolean; items: Proyecto[] } = {
         "Orquestador configurable por variables de entorno",
       ],
       tecnologias: ["Python", "Flask", "Requests", "Gunicorn", "Microservicios"],
-      repo: "https://github.com/DanielDiaz2805/practica_integraci-n",
+      repo: "https://github.com/DanielDiaz2805/orquestador-microservicios-hospital",
     },
   ],
 };
